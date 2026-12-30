@@ -367,3 +367,9 @@ footer { border-top: 1px solid var(--line); padding: 72px 48px 32px; }
   .js .boot { display: none; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* phones and tablets: keep the arc slides inside the screen and keep content readable under the top bar */
+main, footer { overflow-x: clip; }
+@media (max-width: 1023px) {
+  .nav::before { content: ""; position: absolute; inset: 0 0 -14px; z-index: -1; pointer-events: none; background: linear-gradient(#000 60%, transparent); }
+}
