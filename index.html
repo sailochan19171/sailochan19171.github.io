@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sai Lochan Adusumalli | Software Engineer</title>
-<meta name="description" content="Software Engineer in Hyderabad building offline-first mobile and web applications with React Native, Next.js, Node.js and PostgreSQL.">
+<meta name="description" content="Software Engineer in Hyderabad building offline-first mobile and web applications with React Native, Next.js, Node.js, FastAPI and PostgreSQL.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sai Lochan Adusumalli | Software Engineer">
 <meta property="og:description" content="Offline-first mobile and web applications with React Native, Next.js, Node.js and PostgreSQL.">
@@ -13,221 +13,233 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cinzel+Decorative:wght@400;700&family=Doto:wght@600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=2">
+<script>
+  document.documentElement.classList.add('js');
+  try { if (sessionStorage.getItem('booted')) document.documentElement.classList.add('booted'); else sessionStorage.setItem('booted', '1'); } catch (e) {}
+</script>
 </head>
 <body>
+<div class="boot" aria-hidden="true"><span class="boot-mark">SL</span><span class="boot-bar"></span><span>Initialising</span></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="nav">
-  <a class="logo" href="#top" aria-label="Back to top">SL</a>
-  <nav aria-label="Main">
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <a class="logo" href="#home" aria-label="Home">S<i>L</i></a>
+  <div class="navpill" id="navpill">
+    <span class="greet" id="greet">Hello</span>
+    <nav class="menu" aria-label="Main">
+      <a href="#home" class="on">Home</a>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact" class="solid">Let&rsquo;s Talk</a>
+    </nav>
+  </div>
+  <div class="nav-right">
+    <button class="round" id="cmdBtn" type="button" aria-label="Open command menu">&#8984;</button>
+    <button class="round burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  </div>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <canvas id="stars" aria-hidden="true"></canvas>
-    <div class="horizon" aria-hidden="true"></div>
-    <div class="hero-inner">
-      <a class="pill" href="https://github.com/sailochan19171/market-terminal" target="_blank" rel="noopener"><b>Open source</b> Market Terminal is on GitHub &rarr;</a>
-      <h1>I turn ideas into reliable <em>mobile &amp; web applications</em></h1>
-      <p class="hello">Hello, I&rsquo;m Sai Lochan <img src="avatar.jpg" alt="Sai Lochan Adusumalli" width="36" height="36"> a Software Engineer</p>
+<div class="palette" id="palette" hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command menu">
+    <input id="paletteInput" type="text" placeholder="Type a command or search..." autocomplete="off">
+    <ul id="paletteList"></ul>
+    <p>&uarr; &darr; to move &middot; Enter to open &middot; Esc to close</p>
+  </div>
+</div>
+
+<main>
+  <section class="hero" id="home">
+    <div class="sunrise" aria-hidden="true"></div>
+    <canvas id="planet" aria-hidden="true"></canvas>
+    <div class="hud" aria-hidden="true">
+      <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+      <div class="h-tl"><b></b>Available online</div>
+      <div class="h-tr">Portfolio / 2026</div>
+      <div class="h-bl">Hyderabad, IN</div>
+      <div class="h-br" id="hudTime">--:--:--</div>
+      <div class="cue">Scroll<span></span></div>
+    </div>
+    <div class="hero-inner" id="heroInner">
+      <a class="pill" href="https://github.com/sailochan19171/market-terminal" target="_blank" rel="noopener"><b>Open source</b>Market Terminal is on GitHub &rarr;</a>
+      <h1 id="headline">
+        <span>I&rsquo;m driven to turn</span>
+        <span>complex ideas into reliable</span>
+        <span class="grad">mobile &amp; web applications</span>
+      </h1>
+      <p class="hello">Hello, I&rsquo;m Sai Lochan <img src="avatar.jpg" alt="Sai Lochan Adusumalli" width="34" height="34"> a Software Engineer</p>
       <div class="actions">
-        <a class="btn" href="https://www.linkedin.com/in/sai-lochan-adusumalli-1a6bb824b" target="_blank" rel="noopener">Let&rsquo;s connect <span>&rarr;</span></a>
-        <button class="btn ghost" id="copy" type="button" data-email="srisailochan@gmail.com">srisailochan@gmail.com <small id="copied">Copy</small></button>
+        <a class="btn magnetic" href="https://www.linkedin.com/in/sai-lochan-adusumalli-1a6bb824b" target="_blank" rel="noopener">Let&rsquo;s Connect <i>&rarr;</i></a>
+        <button class="textbtn copy" type="button"><span class="ico">&#10697;</span>srisailochan@gmail.com</button>
       </div>
     </div>
   </section>
 
-  <section class="wrap bento" aria-label="Highlights">
-    <article class="card span-4 reveal">
-      <p class="label">What I build</p>
-      <h3>Offline-first apps that keep working without a signal</h3>
-      <p>Local-first storage, background sync and automatic retry for field teams.</p>
-      <div class="flow" aria-hidden="true">
-        <span>Mobile app</span><i></i><span>Local database</span><i></i><span>Sync queue</span><i></i><span>REST API</span><i></i><span>PostgreSQL</span>
-      </div>
-    </article>
-    <article class="card span-2 reveal">
-      <p class="label">Based in</p>
-      <h3>Hyderabad, India</h3>
-      <p class="clock" id="clock">--:--</p>
-      <p>India Standard Time</p>
-    </article>
-    <article class="card span-2 reveal">
-      <p class="label">Currently</p>
-      <h3>Software Engineer at Winit</h3>
-      <p>Building Sales Force Automation platforms since January 2026.</p>
-    </article>
-    <article class="card span-4 reveal">
-      <p class="label">Impact from my internship at Twilight IT</p>
-      <div class="stats">
-        <div><strong data-count="35" data-suffix="%">35%</strong><span>faster dashboard load time</span></div>
-        <div><strong data-count="15000" data-suffix="+">15,000+</strong><span>daily EDI transactions automated</span></div>
-        <div><strong data-count="94" data-suffix="%">94%</strong><span>Jest test coverage</span></div>
-        <div><strong data-count="52" data-suffix="%">52%</strong><span>fewer sprint defects</span></div>
-      </div>
-    </article>
-    <article class="card span-6 reveal">
-      <p class="label">Tech stack</p>
-      <ul class="chips">
-        <li>React Native</li><li>Expo</li><li>React.js</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>SQL</li>
-        <li>Node.js</li><li>Fastify</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLite</li><li>WatermelonDB</li><li>MongoDB</li><li>Tailwind CSS</li>
-        <li>TensorFlow</li><li>OpenCV</li><li>Jest</li><li>Maestro</li><li>Firebase</li><li>AWS S3</li><li>Git</li>
-      </ul>
-    </article>
-  </section>
+  <section class="bento-wrap" aria-label="Highlights">
+    <div class="bento">
+      <a class="tile collab span2 tilt" href="#contact">
+        <div class="orbit-net" aria-hidden="true">
+          <span class="ring r1"></span><span class="ring r2"></span>
+          <span class="sat" style="--x:-130px;--y:-62px;--a:205deg;--l:144px"><img src="https://cdn.simpleicons.org/react" alt=""></span>
+          <span class="sat" style="--x:130px;--y:-62px;--a:-25deg;--l:144px"><img src="https://cdn.simpleicons.org/nodedotjs" alt=""></span>
+          <span class="sat" style="--x:-155px;--y:42px;--a:165deg;--l:161px"><img src="https://cdn.simpleicons.org/postgresql" alt=""></span>
+          <span class="sat" style="--x:155px;--y:42px;--a:15deg;--l:161px"><img src="https://cdn.simpleicons.org/python" alt=""></span>
+          <img class="me" src="avatar.jpg" alt="">
+        </div>
+        <div class="tile-copy">
+          <span class="eyebrow">Collaboration</span>
+          <p>I work closely with teams and clients, keeping communication open</p>
+          <span class="more">Get in touch &rarr;</span>
+        </div>
+      </a>
 
-  <section class="wrap" id="experience">
-    <h2 class="reveal">Work <em>experience</em></h2>
-
-    <article class="job reveal">
-      <div class="when"><span>Jan 2026 &ndash; Present</span><span>Hyderabad</span></div>
-      <div class="card">
-        <h3>Software Engineer</h3>
-        <p class="company">Winit Information Technology Pvt. Ltd.</p>
-        <h4>Master Baker &middot; Sales Force Automation</h4>
-        <ul>
-          <li>Built quotation validity, expiry, re-quote and customer-specific terms across the web portal, API and mobile app.</li>
-          <li>Redesigned the order screen with warehouses, product substitutes, promotions and buying alerts.</li>
-          <li>Added payment follow-ups with calendar sync and a sales KPI overview, and improved database performance.</li>
-        </ul>
-        <h4>Mio Amore and Switz &middot; Sales Force Automation</h4>
-        <ul>
-          <li>Developed features across a React Native mobile app, REST APIs, a Next.js web portal and PostgreSQL.</li>
-          <li>Built quotations with negotiation rules, multi-level approvals, PDF agreements and WhatsApp delivery.</li>
-          <li>Developed offline journey planning, weekly plans, temporary store visits and prospect management.</li>
-          <li>Implemented geofenced check-out, OTP-based force check-out and CRM ticket push notifications.</li>
-        </ul>
-        <h4>Farmley &middot; Offline-first Sales Force Automation</h4>
-        <ul>
-          <li>Developed and deployed a React Native app with local-first storage, background sync and automatic retry.</li>
-          <li>Implemented GPS check-in and check-out, watermarked photo capture, orders, PDF sales reports and store audits.</li>
-          <li>Built a role-based admin portal and a Fastify and PostgreSQL backend with cursor-based sync and JWT authentication.</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="job reveal">
-      <div class="when"><span>Dec 2024 &ndash; Aug 2025</span><span>Hyderabad</span></div>
-      <div class="card">
-        <h3>Frontend Developer Intern</h3>
-        <p class="company">Twilight IT Professionals Pvt. Ltd.</p>
-        <ul>
-          <li>Built WCAG 2.1-compliant React.js healthcare dashboards, reducing load time by 35% and bundle size by 42%.</li>
-          <li>Developed mental health dashboards with WebSocket updates and RAG insights for 8,000+ users at under 1.2&nbsp;s latency.</li>
-          <li>Automated X12 EDI (837, 270, 835) flows over REST APIs and SFTP: 15,000+ daily transactions at 99.7% success.</li>
-          <li>Developed HIPAA-compliant file modules with AES-256 and role-based access control.</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="job reveal">
-      <div class="when"><span>Jul 2024 &ndash; Aug 2024</span><span>Remote</span></div>
-      <div class="card">
-        <h3>IoT Intern</h3>
-        <p class="company">Emertxe Information Technologies</p>
-        <ul>
-          <li>Built smart lighting and water-level monitoring simulations using PICSimLab, MPLAB X, Blynk and ESP8266.</li>
-        </ul>
-      </div>
-    </article>
-  </section>
-
-  <section class="wrap" id="projects">
-    <h2 class="reveal">Selected <em>projects</em></h2>
-    <div class="projects">
-      <article class="card project wide reveal">
-        <div class="art art-market" aria-hidden="true"><svg viewBox="0 0 400 140" preserveAspectRatio="none"><path d="M0 112 L40 96 L80 104 L120 70 L160 82 L200 54 L240 66 L280 38 L320 50 L360 22 L400 30"/></svg></div>
-        <h3>Market Terminal</h3>
-        <p>Research app for Indian equities (BSE and NSE) with company dashboards, screens, portfolio tracking and alerts.</p>
-        <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>SQLite</li></ul>
-        <a href="https://github.com/sailochan19171/market-terminal" target="_blank" rel="noopener">View code &rarr;</a>
+      <article class="tile zone tall tilt">
+        <h3>Comfortable working across<em class="orange">time zones</em></h3>
+        <div class="zones" role="group" aria-label="Locations">
+          <button type="button" data-lat="52" data-lon="-1" data-name="United Kingdom" data-tz="Europe/London">UK</button>
+          <button type="button" class="on" data-lat="17" data-lon="78" data-name="India" data-tz="Asia/Kolkata">India</button>
+          <button type="button" data-lat="38" data-lon="-97" data-name="United States" data-tz="America/New_York">USA</button>
+        </div>
+        <canvas id="globe" aria-hidden="true"></canvas>
+        <div class="where"><span class="pin">&#9906;</span><div><small>Local time <b id="zoneTime">--:--</b></small><strong id="zoneName">India</strong></div></div>
       </article>
-      <article class="card project reveal">
-        <div class="art art-booking" aria-hidden="true"><span>&#10003; Booking confirmed</span></div>
-        <h3>South Brahmin</h3>
-        <p>Purohit booking platform serving 10,000+ devotees, with real-time tracking, notifications and Razorpay payments.</p>
-        <ul class="tags"><li>React Native</li><li>FastAPI</li><li>Firebase</li></ul>
+
+      <article class="tile impact span2 tall">
+        <h3>Passionate about building with<em class="purple">modern technologies</em></h3>
+        <div class="rows" id="techRows"></div>
+        <a class="browser" href="#projects">
+          <div class="bar"><i></i><i></i><i></i><span></span></div>
+          <div class="screen">
+            <p>Apps that</p><strong>Deliver.</strong><span class="white-btn">See projects &rarr;</span>
+          </div>
+        </a>
       </article>
-      <article class="card project reveal">
-        <div class="art art-vision" aria-hidden="true"><span>95.2% accuracy</span></div>
-        <h3>Fruit Disease Detection</h3>
-        <p>CNN classifier with a 0.94 F1-score, using GrabCut segmentation and under 300&nbsp;ms inference per image.</p>
-        <ul class="tags"><li>Python</li><li>TensorFlow</li><li>OpenCV</li></ul>
+
+      <article class="tile together tilt">
+        <h3>Let&rsquo;s work together<br>on your next idea</h3>
+        <button class="mailbtn copy" type="button"><span>srisailochan@gmail.com</span><span class="ico">&#10697;</span></button>
       </article>
-      <article class="card project reveal">
-        <div class="art art-docs" aria-hidden="true"><i></i><i></i><i></i></div>
-        <h3>MediVault</h3>
-        <p>Portal to upload, view, download and delete patient documents.</p>
-        <ul class="tags"><li>React</li><li>Express</li><li>SQLite</li></ul>
-        <a href="https://github.com/sailochan19171/medivault_patient-document-reader" target="_blank" rel="noopener">View code &rarr;</a>
-      </article>
-      <article class="card project reveal">
-        <div class="art art-assist" aria-hidden="true"><span>&gt; how can I help?</span></div>
-        <h3>AI Life Assistance</h3>
-        <p>A personal assistant written in Python.</p>
-        <ul class="tags"><li>Python</li></ul>
-        <a href="https://github.com/sailochan19171/AI-life-assistance" target="_blank" rel="noopener">View code &rarr;</a>
+
+      <article class="tile scoop tilt">
+        <span class="glyph" aria-hidden="true">&#9707;</span>
+        <span class="eyebrow">The inside scoop</span>
+        <h3>Currently building Sales Force Automation features at Winit, across mobile, web and APIs</h3>
       </article>
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="track" id="track">
-      <span>Offline-first</span><span>Mobile</span><span>Web</span><span>APIs</span><span>Databases</span><span>Healthcare EDI</span><span>Computer vision</span>
+  <section class="work" id="work">
+    <header class="head">
+      <span class="eyebrow scramble">Career Journey</span>
+      <h2>Work <em class="blue">Experience</em></h2>
+    </header>
+    <div class="timeline" id="timeline"><div class="rail"><i id="rail"></i></div></div>
+  </section>
+
+  <section class="curated" id="projects">
+    <header class="head big">
+      <span class="ghost-word" aria-hidden="true">PROJECTS</span>
+      <span class="eyebrow scramble">Selected Builds</span>
+      <h2>Curated <em class="warm">Work</em></h2>
+    </header>
+    <div class="showcase">
+      <div class="details"><div id="details"></div><div class="dots" id="dots"></div></div>
+      <div class="visuals" id="visuals"></div>
     </div>
+  </section>
+
+  <section class="sauce" id="skills">
+    <div class="blob" id="blob" aria-hidden="true"></div>
+    <header class="head">
+      <span class="eyebrow scramble">My Skills</span>
+      <h2 class="instrument">The Secret <em class="pink">Sauce</em></h2>
+    </header>
+    <div class="badges" id="badges"></div>
+  </section>
+
+  <div class="ribbons" aria-hidden="true">
+    <div class="ribbon a"><div class="run" data-ribbon></div></div>
+    <div class="ribbon b"><div class="run" data-ribbon></div></div>
   </div>
 
-  <section class="wrap" id="about">
-    <h2 class="reveal">About <em>me</em></h2>
-    <p class="lead reveal">I&rsquo;m a software engineer with 1+ year of experience across mobile apps, web portals, REST APIs and databases. I&rsquo;ve delivered offline-first sales platforms, healthcare dashboards and X12 EDI integrations, and I enjoy projects in AI and computer vision.</p>
-    <div class="about-grid">
-      <article class="card reveal">
-        <p class="label">Education</p>
-        <h4>B.Tech, Computer Science and Engineering</h4>
-        <p>Anurag University &middot; 2022 &ndash; 2025</p>
-        <h4>Diploma, Electrical and Electronics Engineering</h4>
-        <p>Siddhartha Institute of Technology and Sciences &middot; 2018 &ndash; 2022</p>
-      </article>
-      <article class="card reveal">
-        <p class="label">Certifications</p>
-        <ul>
-          <li><a href="https://learn.mongodb.com/c/oh2TC7sBTauA0WWn7ZG9MA" target="_blank" rel="noopener">MongoDB Developer Certification</a></li>
-          <li><a href="https://www.credly.com/badges/7f02efd8-bd27-4e71-b173-8ee22a6be704/public_url" target="_blank" rel="noopener">Cisco Networking Basics</a></li>
-          <li>Data Analytics and Visualization Job Simulation, Accenture (Forage)</li>
-          <li>AMCAT Technical Operations</li>
-        </ul>
-      </article>
-      <article class="card reveal">
-        <p class="label">Achievements</p>
-        <ul>
-          <li>Published malware detection research in IRJMETS.</li>
-          <li>Top 10 among 1,200+ participants in the IBM SkillsBuild Hackathon.</li>
-          <li>Coordinator, Reskill Inspirers, Anurag University (2023 &ndash; 2024).</li>
-        </ul>
-      </article>
+  <section class="about" id="about">
+    <div class="about-copy reveal">
+      <span class="eyebrow">More About Me</span>
+      <h2>I&rsquo;m Sai Lochan, a<br><em class="pink">curious engineer</em></h2>
+      <p>I&rsquo;m a software engineer with 1+ year of experience, passionate about building dependable products. From mobile screens to REST APIs and databases, I enjoy solving real problems with clean, practical code.</p>
+      <p>I studied Computer Science at Anurag University after a diploma in Electrical and Electronics Engineering, and I keep exploring AI and computer vision.</p>
+      <p class="strong">Every day is a chance to build something that makes someone&rsquo;s work easier.</p>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/sai-lochan-adusumalli-1a6bb824b" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sailochan19171" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:srisailochan@gmail.com">Email</a>
+      </div>
+    </div>
+    <div class="arc" id="arc">
+      <figure class="slide s-code">
+        <div class="art"><pre>const engineer = {
+  name: "Sai Lochan",
+  city: "Hyderabad",
+  ships: ["mobile", "web", "API"],
+  offlineFirst: true,
+};</pre></div>
+        <figcaption>I Code</figcaption>
+      </figure>
+      <figure class="slide s-me">
+        <div class="art"><img src="avatar.jpg" alt="Sai Lochan Adusumalli"><b>Software Engineer</b><span>Winit &middot; Hyderabad</span></div>
+        <figcaption>I Build</figcaption>
+      </figure>
+      <figure class="slide s-learn">
+        <div class="art">
+          <ul>
+            <li><a href="https://learn.mongodb.com/c/oh2TC7sBTauA0WWn7ZG9MA" target="_blank" rel="noopener">MongoDB Developer</a></li>
+            <li><a href="https://www.credly.com/badges/7f02efd8-bd27-4e71-b173-8ee22a6be704/public_url" target="_blank" rel="noopener">Cisco Networking Basics</a></li>
+            <li>Accenture Data Analytics Simulation</li>
+            <li>Malware detection research, IRJMETS</li>
+            <li>Top 10, IBM SkillsBuild Hackathon</li>
+            <li>B.Tech CSE, Anurag University</li>
+          </ul>
+        </div>
+        <figcaption>I Learn</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="idea" id="contact">
+    <canvas id="smoke" aria-hidden="true"></canvas>
+    <div class="idea-inner reveal">
+      <span class="emblem">SL</span>
+      <h2 class="cinzel">From idea to <b>app</b></h2>
+      <div class="happen">
+        <h2 class="orbitron">Let&rsquo;s make it <b>happen!</b></h2>
+        <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="curve" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text><textPath href="#curve">Let&rsquo;s connect &bull; Say hello &bull;</textPath></text><circle cx="50" cy="50" r="4"/></svg>
+      </div>
+      <a class="btn magnetic" href="mailto:srisailochan@gmail.com">Get In Touch <i>&rarr;</i></a>
+      <p class="doto">Open to conversations about mobile and web projects.</p>
     </div>
   </section>
 </main>
 
-<footer id="contact">
-  <div class="wrap reveal">
-    <h2>Have an idea? <em>Let&rsquo;s build it.</em></h2>
-    <div class="actions">
-      <a class="btn" href="mailto:srisailochan@gmail.com">Email me <span>&rarr;</span></a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/sai-lochan-adusumalli-1a6bb824b" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn ghost" href="https://github.com/sailochan19171" target="_blank" rel="noopener">GitHub</a>
+<footer>
+  <div class="foot">
+    <div class="brand">
+      <span class="logo">S<i>L</i></span>
+      <p>I&rsquo;m Sai Lochan, a software engineer and problem solver. Thanks for checking out my site!</p>
     </div>
-    <p class="fine">&copy; <span id="year">2026</span> Sai Lochan Adusumalli</p>
+    <div class="cols">
+      <div><h3>General</h3><a href="#home">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a></div>
+      <div><h3>Elsewhere</h3><a href="https://www.linkedin.com/in/sai-lochan-adusumalli-1a6bb824b" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/sailochan19171" target="_blank" rel="noopener">GitHub</a><a href="mailto:srisailochan@gmail.com">Email</a></div>
+      <div><h3>More</h3><a href="#skills">Skills</a><a href="#contact">Get in touch</a><a href="https://github.com/sailochan19171/sailochan19171.github.io" target="_blank" rel="noopener">Source code</a></div>
+    </div>
   </div>
+  <div class="base"><span>&copy; <span id="year">2026</span> Sai Lochan Adusumalli. All rights reserved.</span><a href="#home">Back to top &uarr;</a></div>
 </footer>
 
-<script src="script.js"></script>
+<div class="toast" id="toast" role="status"></div>
+<noscript><p style="padding:24px;text-align:center">Please enable JavaScript to see the experience and project sections, or visit <a href="https://github.com/sailochan19171">my GitHub</a>.</p></noscript>
+<script src="script.js?v=3"></script>
 </body>
 </html>
